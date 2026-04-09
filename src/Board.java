@@ -17,6 +17,7 @@ import java.util.Random;
  * 	Calculates the adjacent spots to the mines, and handles revealing cells based on the users clciks.
  * 
  */
+
 public class Board 
 {	//A Board HAS-MANY cells that IS-A grid.
     private Cell[][] grid;

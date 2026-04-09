@@ -14,6 +14,7 @@
  * 	Creates and initializes a board, tests the core logic, displays the output of the game.
  * 
  */
+
 public class Main 
 {	//creates a method to allow for a test of current function
     public static void main(String[] args) 

@@ -15,6 +15,7 @@
  * 	Provides logic to reveal cells, provides ability to flag or unflag cells.
  * 
  */
+
 public class Cell 
 {   //A cell HAS-MANY potential attributes
 	private boolean isMine;			//is or is not a mine
