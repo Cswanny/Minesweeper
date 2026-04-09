@@ -1,0 +1,201 @@
+//Imports the random generator for mine placement.
+import java.util.Random;
+/**
+ * Lead Author(s): Christopher Swanson // 5550093689
+ * 
+ * Other contributors:
+ * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
+ * 
+ * References:
+ * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
+ * 
+ *  
+ * Version/date: 001 // 29 March 2026
+ * 
+ * Responsibilities of class: 
+ * 	Manage the 2D grid of cells, randomly place the mines on those cells, validates whether a spot on the board is valid
+ * 	Calculates the adjacent spots to the mines, and handles revealing cells based on the users clciks.
+ * 
+ */
+public class Board 
+{	//A Board HAS-MANY cells that IS-A grid.
+    private Cell[][] grid;
+    
+    //A Board HAS-MANY Rows
+    private int rows;
+    
+    //A Board HAS-MANY columns
+    private int cols;
+    
+    //A Board HAS-A/MANY Mine(s).
+    private int totalMines;
+
+    //This is a constructor method that intializes the board and places mines in cells.
+    public Board(int rows, int cols, int totalMines) 
+    {	//initialize the rows for this current board.
+        this.rows = rows;
+        
+        //initialize the columns for this current board.
+        this.cols = cols;
+        
+        //initialize the mines for this current board.
+        this.totalMines = totalMines;
+
+        //this creates a 2D grid that will hold the cells in row/column form.
+        grid = new Cell[rows][cols];
+
+        //calls on the method to initialize this board.
+        initializeBoard();
+        
+        //calls on the method to randomly place the mines.
+        placeMines();
+        
+        //calls on the method to get the number of adjacent mines.
+        calculateAdjacents();
+    }
+
+    //Creates a cell to place in every spot of the board
+    private void initializeBoard() 
+    {	//This creates a nested loop to place cells across every row then every column until every cell has been placed.
+        for (int row = 0; row < rows; row++) 
+        {	
+            for (int col = 0; col < cols; col++) 
+            {	//this is where the new cell is created and placed in the current spot
+                grid[row][col] = new Cell();
+            }
+        }
+    }
+
+    //This randomly places the mines on the board
+    private void placeMines() 
+    {	//creates a new random number object from the java utility.
+        Random rand = new Random();
+        
+        //declares the initial mines, called placed and sets it to zero.
+        int placed = 0;
+
+        //creates a while loop to continue to place mines until the desired number is reached.
+        while (placed < totalMines) 
+        {	//randomly chooses a row to check
+            int r = rand.nextInt(rows);
+            
+            //randomly chooses a column to check.
+            int c = rand.nextInt(cols);
+            
+            //prevents placing a mine where one already exists.
+            if (!grid[r][c].isMine()) 
+            {	//changes the location boolean value from false to true.
+                grid[r][c].setMine(true);
+                
+                //increments the number "placed" by one
+                placed++;
+            }
+        }
+    }
+
+    //Calculates the number of adjacent mines for each cell.
+    private void calculateAdjacents() 
+    {	//this nested loop runs through each cell in the grid.
+        for (int row = 0; row < rows; row++) 
+        {
+            for (int col = 0; col < cols; col++) 
+            {
+            	//this skips the cell if it is a mine.
+                if (grid[row][col].isMine()) 
+                {
+                	continue;
+                }
+                
+                //sets the count to start at zero.
+                int count = 0;
+
+                //this nested loop checks the surrounding 8 positions
+                for (int drow = -1; drow <= 1; drow++) 
+                {
+                    for (int dcol = -1; dcol <= 1; dcol++) 
+                    {	//Creates a new row variable that is the sum of current row and drow.
+                        int newRow = row + drow;
+                        
+                        //Creates a new column variable that is the sum of current col and dcol.
+                        int newCol = col + dcol;
+
+                        //creates an if loop to check if the cell is valid AND if the cell contains a mine then increments the count.
+                        if (isValid(newRow, newCol) && grid[newRow][newCol].isMine()) 
+                        {	//increments the count.
+                            count++;
+                        }
+                    }
+                }
+
+                //stores the result in the cell.
+                grid[row][col].setAdjacentMines(count);
+            }
+        }
+    }
+
+    //Reveals a cell and through recursion reveals neighboring empty cells.
+    public void revealCell(int row, int col) 
+    {	//stops if the coordinates are outside the grid.
+        if (!isValid(row, col)) 
+        {
+        	return;
+        }
+
+        //Creates a variable cell that references the cell object in that specific spot in the grid.
+        Cell cell = grid[row][col];
+
+        //stops if the cell is already revealed or been flagged.
+        if (cell.isRevealed() || cell.isFlagged()) 
+        {
+        	return;
+        }
+
+        //reveals the current cell.
+        cell.reveal();
+
+        //creates a nested loop to check if the cell has no adjacent mines, reveal surrounding cells **Recursive logic**
+        if (cell.getAdjacentMines() == 0 && !cell.isMine()) 
+        {	
+            for (int drow = -1; drow <= 1; drow++) 
+            {
+                for (int dcol = -1; dcol <= 1; dcol++) 
+                {	//this method reveals the current cell.
+                    revealCell(row + drow, col + dcol);
+                }
+            }
+        }
+    }
+
+    //This checks if the given coordinates are within the boundaries.
+    private boolean isValid(int row, int col) 
+    {
+        return row >= 0 && row < rows && col >= 0 && col < cols;
+    }
+
+    //This is a debug method to print the board for a visual
+    public void printBoard() 
+    {	//Prints out what is in the " ".
+        System.out.println("Minesweeper Board (Debug View):");
+        
+        //Creates a nested loop to run through all the cells in the grid.
+        for (int row = 0; row < rows; row++) 
+        {
+            for (int col = 0; col < cols; col++) 
+            {	//Creates a variable cell that references the cell object in that specific spot in the grid.
+                Cell cell = grid[row][col];
+
+                //Performs a check to see if the cell is a mine or not.
+                if (cell.isMine()) 
+                {	//prints a * for every cell with a mine.
+                    System.out.print("* ");
+                } else 
+                {	//if the cell is not a mine, then it prints the adjacent mines number and a space.
+                    System.out.print(cell.getAdjacentMines() + " ");
+                }
+            }
+            
+            //This jumps to the next line before repeating in the loop.
+            System.out.println();
+        }
+    }
+}
