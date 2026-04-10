@@ -8,7 +8,7 @@
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
  *  
- * Version/date: 001 // 29 March 2026
+ * Version/date: 001.1 // 10 April 2026
  * 
  * Responsibilities of class: 
  * 	Creates and initializes a board, tests the core logic, displays the output of the game.

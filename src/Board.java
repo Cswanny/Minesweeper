@@ -10,7 +10,7 @@ import java.util.Random;
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
  *  
- * Version/date: 001 // 29 March 2026
+ * Version/date: 001.1 // 10 April 2026
  * 
  * Responsibilities of class: 
  * 	Manage the 2D grid of cells, randomly place the mines on those cells, validates whether a spot on the board is valid
@@ -61,7 +61,7 @@ public class Board
         {	
             for (int col = 0; col < cols; col++) 
             {	//this is where the new cell is created and placed in the current spot
-                grid[row][col] = new Cell();
+                grid[row][col] = new EmptyCell();
             }
         }
     }
@@ -85,7 +85,7 @@ public class Board
             //prevents placing a mine where one already exists.
             if (!grid[r][c].isMine()) 
             {	//changes the location boolean value from false to true.
-                grid[r][c].setMine(true);
+                grid[r][c] = new MineCell();
                 
                 //increments the number "placed" by one
                 placed++;
