@@ -95,40 +95,34 @@ public class Board
 
     //Calculates the number of adjacent mines for each cell.
     private void calculateAdjacents() 
-    {	//this nested loop runs through each cell in the grid.
+    {	//creates a nested loop to cycle through the entire grid of cells.
         for (int row = 0; row < rows; row++) 
         {
             for (int col = 0; col < cols; col++) 
             {
-            	//this skips the cell if it is a mine.
-                if (grid[row][col].isMine()) 
-                {
-                	continue;
-                }
-                
-                //sets the count to start at zero.
-                int count = 0;
+                //Only calculate if the cell is NOT a mine
+                if (!grid[row][col].isMine()) 
+                {	//starts count at 0.
+                    int count = 0;
 
-                //this nested loop checks the surrounding 8 positions
-                for (int drow = -1; drow <= 1; drow++) 
-                {
-                    for (int dcol = -1; dcol <= 1; dcol++) 
-                    {	//Creates a new row variable that is the sum of current row and drow.
-                        int newRow = row + drow;
-                        
-                        //Creates a new column variable that is the sum of current col and dcol.
-                        int newCol = col + dcol;
-
-                        //creates an if loop to check if the cell is valid AND if the cell contains a mine then increments the count.
-                        if (isValid(newRow, newCol) && grid[newRow][newCol].isMine()) 
-                        {	//increments the count.
-                            count++;
+                    //Creates another nested loop to check the surrounding cells adjacent to the one in question.
+                    for (int drow = -1; drow <= 1; drow++) 
+                    {
+                        for (int dcol = -1; dcol <= 1; dcol++) 
+                        {	//creates a newrow or newcol for each of the 8 positions around the cell.
+                            int newRow = row + drow;
+                            int newCol = col + dcol;
+                            
+                            //This creates an if loop to see if the position being examined is valid, or an actual position on the board.
+                            if (isValid(newRow, newCol) && grid[newRow][newCol].isMine()) 
+                            {	//if true it increments the count.
+                                count++;
+                            }
                         }
                     }
+                    //this sets the mine count within each cell (increasing for each mine that is adjacent)
+                    grid[row][col].setAdjacentMines(count);
                 }
-
-                //stores the result in the cell.
-                grid[row][col].setAdjacentMines(count);
             }
         }
     }
