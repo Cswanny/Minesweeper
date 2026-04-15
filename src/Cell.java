@@ -10,14 +10,15 @@
  *  
  * Version/date: 001.1 // 10 April 2026
  * 
- * Responsibilities of class: The reponsibility of Cell is ...
+ * Responsibilities of class: The responsibility of this class is to establish the super class for the MineCell and EmptyCell class to work off of
+ *  
  *
  */
 
 public abstract class Cell
-{	//
-	protected boolean isRevealed;
-	protected boolean isFlagged;
+{	//A Cell HAS-MANY attributes.
+	protected boolean isRevealed; //determines if the cell is revealed or not.
+	protected boolean isFlagged; //determines if the cell is flagged or not.
 	
 	//This is a constructor method that the subclasses will call on
 	public Cell()

@@ -14,7 +14,7 @@ import java.util.Random;
  * 
  * Responsibilities of class: 
  * 	Manage the 2D grid of cells, randomly place the mines on those cells, validates whether a spot on the board is valid
- * 	Calculates the adjacent spots to the mines, and handles revealing cells based on the users clciks.
+ * 	Calculates the adjacent spots to the mines, and handles revealing cells based on the users clicks.
  * 
  */
 public class Board 
@@ -191,5 +191,43 @@ public class Board
             //This jumps to the next line before repeating in the loop.
             System.out.println();
         }
+    }
+    
+    //
+    public Cell getCell(int row,int col)
+    {	//creates an if loop to check if a cell is NOT valid.
+    	if(!isValid(row,col))
+    	{	//throws an exception if this check is true.
+    		throw new IllegalArgumentException("Invalid position");
+    	}
+    	
+    	return grid[row][col];
+    }
+    
+    //This method counts the revealed cells for future use.
+    public int countRevealedCells() 
+    {	//initiates the count at zero to start.
+        int count = 0;
+
+        //Creates a nested loop to run through all grid squares
+        for (int r = 0; r < rows; r++) 
+        {
+            for (int c = 0; c < cols; c++) 
+            {	//adds to the count if the cell is revealed AND is NOT a mine.
+                if (grid[r][c].isRevealed() && !grid[r][c].isMine()) 
+                {
+                    count++;
+                }
+            }
+        }
+        
+        //returns the total count.
+        return count;
+    }
+    
+    //A getter method to check the total number of safe cells each game.
+    public int getTotalSafeCells() 
+    {
+        return rows * cols - totalMines;
     }
 }

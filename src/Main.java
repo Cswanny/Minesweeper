@@ -11,20 +11,17 @@
  * Version/date: 001.1 // 10 April 2026
  * 
  * Responsibilities of class: 
- * 	Creates and initializes a board, tests the core logic, displays the output of the game.
+ * 	Right now this is the tester class to print the board for debugging purposes.
  * 
  * 
  */
 public class Main 
 {	//creates a method to allow for a test of current function
     public static void main(String[] args) 
-    {	//Creates a new board (rows, columns, number of mines)
-        Board board = new Board(8, 8, 10);
-
-        //this reveals cells to test the recursion.
-        board.revealCell(3, 3);
+    {	//Creates a new game object  that is an 8x8 grid with 10 mines.
+        Game game = new Game(8 ,8 ,10);
         
-        //This prints the current board to make sure it functions
-        board.printBoard();
+        //this prints the board to make sure everything is created properly
+        game.getBoard().printBoard();
     }
 }

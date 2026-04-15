@@ -10,7 +10,7 @@
  *  
  * Version/date: 001.1 // 10 April 2026
  * 
- * Responsibilities of class: The responsibility of MineCell is to create a cell with a mine and handle
+ * Responsibilities of class: The responsibility of MineCell is to create a cell with a mine from the super class Cell.
  *
  * MineCell IS-A Cell.
  */
