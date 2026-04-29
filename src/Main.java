@@ -21,7 +21,7 @@ public class Main
     {	//Creates a new game object  that is an 8x8 grid with 10 mines.
         Game game = new Game(8 ,8 ,10);
         
-        //this prints the board to make sure everything is created properly
-        game.getBoard().printBoard();
+        //this creates the GUI to display the board visually.
+        new GameGUI(game);
     }
 }

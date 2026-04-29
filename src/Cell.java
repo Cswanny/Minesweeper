@@ -16,9 +16,11 @@
  */
 
 public abstract class Cell
-{	//A Cell HAS-MANY attributes.
-	protected boolean isRevealed; //determines if the cell is revealed or not.
-	protected boolean isFlagged; //determines if the cell is flagged or not.
+{	//this determines the state of the cell, if it is revealed or hidden.
+	private boolean isRevealed;
+	
+	//this determines the state of the cell, if it is flagged or not.
+	private boolean isFlagged;
 	
 	//This is a constructor method that the subclasses will call on
 	public Cell()

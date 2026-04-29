@@ -75,7 +75,7 @@ public class Game
 
         //Checks if the game has been won.
         if (checkWin()) 
-        {	//if true, the gameOver amd won values are set to true.
+        {	//if true, the gameOver and won values are set to true.
             gameOver = true;
             won = true;
             

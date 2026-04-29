@@ -32,7 +32,19 @@ public class Board
 
     //This is a constructor method that intializes the board and places mines in cells.
     public Board(int rows, int cols, int totalMines) 
-    {	//initialize the rows for this current board.
+    {	//throws an exception if the row or column values are not valid.
+    	if (rows <= 0 || cols <= 0)
+    	{
+    		throw new IllegalArgumentException("Rows and Columns must be greater than 0.");
+    	}
+    	
+    	//checks if the mine count is valid.
+    	if (totalMines < 0 || totalMines > rows * cols)
+    	{
+    		throw new IllegalArgumentException("Invalid number of mines.");
+    	}
+    	
+    	//initialize the rows for this current board.
         this.rows = rows;
         
         //initialize the columns for this current board.
@@ -153,8 +165,11 @@ public class Board
             for (int drow = -1; drow <= 1; drow++) 
             {
                 for (int dcol = -1; dcol <= 1; dcol++) 
-                {	//this method reveals the current cell.
-                    revealCell(row + drow, col + dcol);
+                {	//this skips the current cell for the recursive action.
+                	if(!(drow == 0 && dcol == 0))
+                	{	//this method reveals the current cell.
+                		revealCell(row + drow, col + dcol);
+                	}
                 }
             }
         }
@@ -229,5 +244,17 @@ public class Board
     public int getTotalSafeCells() 
     {
         return rows * cols - totalMines;
+    }
+    
+    //A getter method to return the number of rows.
+    public int getRows()
+    {
+    	return rows;
+    }
+
+    //A getter method to return the number of columns.
+    public int getCols()
+    {
+    	return cols;
     }
 }
