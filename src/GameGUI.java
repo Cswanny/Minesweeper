@@ -141,7 +141,16 @@ public class GameGUI extends JFrame
                 //if the cell is revealed, then removes the ability to interact with the cell again.
                 else
                 {
-                    button.setText(cell.display());
+                	if (cell.isMine())
+                	{
+                	    button.setText("*");
+                	}
+                	else
+                	{
+                	    int count = board.getAdjacentMineCount(row, col);
+                	    
+                	    button.setText(count == 0 ? "" : String.valueOf(count));
+                	}
                     button.setEnabled(false);
                 }
 			}

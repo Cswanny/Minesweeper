@@ -29,6 +29,9 @@ public class Board
     
     //A Board HAS-A/MANY Mine(s).
     private int totalMines;
+    
+    //
+    private int[][] adjacentMineCounts;
 
     //This is a constructor method that intializes the board and places mines in cells.
     public Board(int rows, int cols, int totalMines) 
@@ -55,6 +58,9 @@ public class Board
 
         //this creates a 2D grid that will hold the cells in row/column form.
         grid = new Cell[rows][cols];
+        
+        //
+        adjacentMineCounts = new int[rows][cols];
 
         //calls on the method to initialize this board.
         initializeBoard();
@@ -105,7 +111,7 @@ public class Board
         }
     }
 
-    //Calculates the number of adjacent mines for each cell.
+    //Calculates the number of adjacent mines for each cell, and sends it to the Cell to store.
     private void calculateAdjacents() 
     {	//creates a nested loop to cycle through the entire grid of cells.
         for (int row = 0; row < rows; row++) 
@@ -133,12 +139,23 @@ public class Board
                         }
                     }
                     //this sets the mine count within each cell (increasing for each mine that is adjacent)
-                    grid[row][col].setAdjacentMines(count);
+                    adjacentMineCounts[row][col] = count;
                 }
             }
         }
     }
 
+	//
+    public int getAdjacentMineCount(int row, int col)
+	{
+	     if (!isValid(row, col))
+	     {
+	         throw new IllegalArgumentException("Invalid position");
+	     }
+	
+	     return adjacentMineCounts[row][col];
+	}
+    
     //Reveals a cell and through recursion reveals neighboring empty cells.
     public void revealCell(int row, int col) 
     {	//stops if the coordinates are outside the grid.
@@ -160,7 +177,7 @@ public class Board
         cell.reveal();
 
         //creates a nested loop to check if the cell has no adjacent mines, reveal surrounding cells **Recursive logic**
-        if (cell.getAdjacentMines() == 0 && !cell.isMine()) 
+        if (!cell.isMine() && getAdjacentMineCount(row, col) == 0)
         {	
             for (int drow = -1; drow <= 1; drow++) 
             {
@@ -199,7 +216,7 @@ public class Board
                     System.out.print("* ");
                 } else 
                 {	//if the cell is not a mine, then it prints the adjacent mines number and a space.
-                    System.out.print(cell.getAdjacentMines() + " ");
+                	System.out.print(adjacentMineCounts[row][col] + " ");
                 }
             }
             

@@ -18,10 +18,10 @@ public class Game
 {	//The game HAS-A Board.
 	private Board board;
 	
-	//this tracks if the game is over or not.
+	//The game HAS-A game over condition.
 	private boolean gameOver;
 	
-	//this tracks if the game is won or lost.
+	//The game HAS-A win condition.
 	private boolean won;
 	
 	//This is a constructor method to create a new game.

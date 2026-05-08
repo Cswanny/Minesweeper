@@ -15,7 +15,7 @@
  * EmptyCell IS-A Cell.
  */
 public class EmptyCell extends Cell
-{	//stores the number of mines that are around this cell.
+{	//An EmptyCell HAS-A number of adjacent mines.
     private int adjacentMines;
 
     //A Constructor method that calls on the super class to create an empty cell.
@@ -34,19 +34,19 @@ public class EmptyCell extends Cell
         return false;
     }
 
-    //this returns the number of adjacent mines
-    @Override
-    public int getAdjacentMines() 
-    {
-        return adjacentMines;
-    }
-
-    //this stores the count for this cell.
-    @Override
-    public void setAdjacentMines(int count) 
-    {
-        this.adjacentMines = count;
-    }
+//    //this returns the stored number of adjacent mines, which is calculated in the Board Class.
+//    @Override
+//    public int getAdjacentMines() 
+//    {
+//        return adjacentMines;
+//    }
+//
+//    //this stores the count for this cell.
+//    @Override
+//    public void setAdjacentMines(int count) 
+//    {
+//        this.adjacentMines = count;
+//    }
 
     //This prints the count of adjacent mines and a space on to the debug view.
     @Override

@@ -28,19 +28,19 @@ public class MineCell extends Cell
 		return true;
 	}
 	
-	//This overrides the super class but does nothing.
-	@Override
-	public int getAdjacentMines()
-	{
-		return -1;
-	}
-	
-	//this overrides the super class but does nothing.
-	@Override
-	public void setAdjacentMines(int count)
-	{
-		//empty because mines do not store counts, only empty does.
-	}
+//	//This overrides the super class but does nothing, because it a mine does not deal with adjacent mine information.
+//	@Override
+//	public int getAdjacentMines()
+//	{
+//		return -1;
+//	}
+//	
+//	//This overrides the super class but does nothing, because it a mine does not deal with adjacent mine information.
+//	@Override
+//	public void setAdjacentMines(int count)
+//	{
+//		//empty because mines do not store counts, only EmptyCells do.
+//	}
 	
 	//This is for the visual display that shows the mines on the debug view.
 	@Override

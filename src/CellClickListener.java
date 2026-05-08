@@ -5,9 +5,12 @@
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
  * References:
+ * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source=chatgpt.com 
+ * 
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
- *  
+ * 	MouseEvent (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseEvent.html?utm_source=chatgpt.com 
+ * 
  * Version/date: 001.1 // 10 April 2026
  * 
  * Responsibilities of class: 

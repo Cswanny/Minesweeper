@@ -55,7 +55,7 @@ public abstract class Cell
 	
 	//Methods that are for the subclasses to call on to use. (NOT USED IN THIS CLASS)
 	public abstract boolean isMine();
-	public abstract int getAdjacentMines();
-	public abstract void setAdjacentMines(int count);
+//	public abstract int getAdjacentMines();
+//	public abstract void setAdjacentMines(int count);
 	public abstract String display();
 }
