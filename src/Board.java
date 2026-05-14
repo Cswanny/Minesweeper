@@ -1,5 +1,3 @@
-//Imports the random generator for mine placement.
-import java.util.Random;
 /**
  * Lead Author(s): Christopher Swanson // 5550093689
  * 
@@ -7,18 +5,35 @@ import java.util.Random;
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
  * References:
+ * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
+ * 
+ * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
+ * 
+ * 	File (java platform SE 8). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/File.html?utm_source 
+ * 
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
- *  
- * Version/date: 001.1 // 10 April 2026
+ * 	MouseEvent (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseEvent.html?utm_source
  * 
- * Responsibilities of class: 
- * 	Manage the 2D grid of cells, randomly place the mines on those cells, validates whether a spot on the board is valid
- * 	Calculates the adjacent spots to the mines, and handles revealing cells based on the users clicks.
+ * 	Nurkiewicz, T. (2016, August 5). Guide to time and date in Java. Around IT In 256 Seconds By Tomasz Nurkiewicz. https://nurkiewicz.com/2016/08/guide-to-time-and-date-in-java.html 
+ * 
+ * 	PrintWriter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/PrintWriter.html?utm_source 
+ * 
+ * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
+ * 
+ * Version/date: 002 // 11 May 2026
+ * 
+ * Responsibilities of class: This class manages the game logic, creates the grid of cells, decides where mines go, 
+ *  checks the adjacent mines and updates the counts, and checks validity of cells.
+ * 
  * 
  */
+
+//Imports the random generator for mine placement
+import java.util.Random;
+
 public class Board 
-{	//A Board HAS-MANY cells that IS-A grid.
+{	//A Board HAS-MANY cells that IS-A grid
     private Cell[][] grid;
     
     //A Board HAS-MANY Rows
@@ -27,15 +42,15 @@ public class Board
     //A Board HAS-MANY columns
     private int cols;
     
-    //A Board HAS-A/MANY Mine(s).
+    //A Board HAS-A/MANY Mine(s)
     private int totalMines;
     
-    //
+    //Board HAS-MANY adjacent mine counts that are stored in a 2d array
     private int[][] adjacentMineCounts;
 
-    //This is a constructor method that intializes the board and places mines in cells.
+    //This is a constructor method that intializes the board and places mines in cells
     public Board(int rows, int cols, int totalMines) 
-    {	//throws an exception if the row or column values are not valid.
+    {	//throws an exception if the row or column values are not valid
     	if (rows <= 0 || cols <= 0)
     	{
     		throw new IllegalArgumentException("Rows and Columns must be greater than 0.");
@@ -59,7 +74,7 @@ public class Board
         //this creates a 2D grid that will hold the cells in row/column form.
         grid = new Cell[rows][cols];
         
-        //
+        //this stores the count of adjacent mines in the cell positions.
         adjacentMineCounts = new int[rows][cols];
 
         //calls on the method to initialize this board.
@@ -89,23 +104,18 @@ public class Board
     {	//creates a new random number object from the java utility.
         Random rand = new Random();
         
-        //declares the initial mines, called placed and sets it to zero.
-        int placed = 0;
-
-        //creates a while loop to continue to place mines until the desired number is reached.
-        while (placed < totalMines) 
-        {	//randomly chooses a row to check
-            int r = rand.nextInt(rows);
+        //creates a for loop
+        for (int placed = 0; placed < totalMines;)
+        {	//creates a row and col variable and sets it equal to a random number for each.
+            int row = rand.nextInt(rows);
+            int col = rand.nextInt(cols);
             
-            //randomly chooses a column to check.
-            int c = rand.nextInt(cols);
-            
-            //prevents placing a mine where one already exists.
-            if (!grid[r][c].isMine()) 
-            {	//changes the location boolean value from false to true.
-                grid[r][c] = new MineCell();
+            //this creates an if loop to check if the specific location is NOT a mine.
+            if (!grid[row][col].isMine())
+            {	//this adds a new mine at this specific location on the grid.
+                grid[row][col] = new MineCell();
                 
-                //increments the number "placed" by one
+                //this increments the number of mines placed.
                 placed++;
             }
         }
@@ -138,6 +148,7 @@ public class Board
                             }
                         }
                     }
+                    
                     //this sets the mine count within each cell (increasing for each mine that is adjacent)
                     adjacentMineCounts[row][col] = count;
                 }
@@ -145,15 +156,16 @@ public class Board
         }
     }
 
-	//
+	//this is a getter method that gets the adjacent mine count.
     public int getAdjacentMineCount(int row, int col)
-	{
-	     if (!isValid(row, col))
-	     {
-	         throw new IllegalArgumentException("Invalid position");
-	     }
-	
-	     return adjacentMineCounts[row][col];
+	{	//creates an if loop to check if a position is valid or not.
+	    if (!isValid(row, col))
+	    {	//throws an exception if the check turns out to be invalid.
+	        throw new IllegalArgumentException("Invalid position");
+	    }
+	    
+	    //this returns the number stored in the variable.
+	    return adjacentMineCounts[row][col];
 	}
     
     //Reveals a cell and through recursion reveals neighboring empty cells.
@@ -197,35 +209,8 @@ public class Board
     {
         return row >= 0 && row < rows && col >= 0 && col < cols;
     }
-
-    //This is a debug method to print the board for a visual
-    public void printBoard() 
-    {	//Prints out what is in the " ".
-        System.out.println("Minesweeper Board (Debug View):");
-        
-        //Creates a nested loop to run through all the cells in the grid.
-        for (int row = 0; row < rows; row++) 
-        {
-            for (int col = 0; col < cols; col++) 
-            {	//Creates a variable cell that references the cell object in that specific spot in the grid.
-                Cell cell = grid[row][col];
-
-                //Performs a check to see if the cell is a mine or not.
-                if (cell.isMine()) 
-                {	//prints a * for every cell with a mine.
-                    System.out.print("* ");
-                } else 
-                {	//if the cell is not a mine, then it prints the adjacent mines number and a space.
-                	System.out.print(adjacentMineCounts[row][col] + " ");
-                }
-            }
-            
-            //This jumps to the next line before repeating in the loop.
-            System.out.println();
-        }
-    }
     
-    //
+    //this is a getter method that gets the specific cell position.
     public Cell getCell(int row,int col)
     {	//creates an if loop to check if a cell is NOT valid.
     	if(!isValid(row,col))
@@ -233,6 +218,7 @@ public class Board
     		throw new IllegalArgumentException("Invalid position");
     	}
     	
+    	//returns the what is stored in that spot in the grid.
     	return grid[row][col];
     }
     
@@ -247,12 +233,12 @@ public class Board
             for (int c = 0; c < cols; c++) 
             {	//adds to the count if the cell is revealed AND is NOT a mine.
                 if (grid[r][c].isRevealed() && !grid[r][c].isMine()) 
-                {
+                {	//this increments the count.
                     count++;
                 }
             }
         }
-        
+
         //returns the total count.
         return count;
     }

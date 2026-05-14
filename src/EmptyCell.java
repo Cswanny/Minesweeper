@@ -5,53 +5,57 @@
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
  * References:
+ * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
+ * 
+ * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
+ * 
+ * 	File (java platform SE 8). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/File.html?utm_source 
+ * 
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
- *  
- * Version/date: 001.1 // 29 March 2026
+ * 	MouseEvent (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseEvent.html?utm_source
  * 
- * Responsibilities of class: The responsibility of EmptyCell is to create an empty cell from the super class Cell.
- *
+ * 	Nurkiewicz, T. (2016, August 5). Guide to time and date in Java. Around IT In 256 Seconds By Tomasz Nurkiewicz. https://nurkiewicz.com/2016/08/guide-to-time-and-date-in-java.html 
+ * 
+ * 	PrintWriter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/PrintWriter.html?utm_source 
+ * 
+ * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
+ * 
+ * Version/date: 002 // 11 May 2026
+ * 
+ * Responsibilities of class: This class represents a subclass of the cell that is safe, it inherits from the super class
+ * 	and provides its own behavior for adjacent mines after it is revealed.
+ * 
  * EmptyCell IS-A Cell.
  */
-public class EmptyCell extends Cell
-{	//An EmptyCell HAS-A number of adjacent mines.
-    private int adjacentMines;
 
-    //A Constructor method that calls on the super class to create an empty cell.
+import java.awt.Color;
+
+public class EmptyCell extends Cell
+{   //A Constructor method that calls on the super class to create an empty cell.
     public EmptyCell() 
     {
         super();
-        
-        //this adds to the initialization, a count of the adjacent mines.
-        this.adjacentMines = 0;
     }
 
-    //Returns false because this is NOT a mine.
+    //Always returns false because this is NOT a mine.
     @Override
     public boolean isMine() 
     {
         return false;
     }
 
-//    //this returns the stored number of adjacent mines, which is calculated in the Board Class.
-//    @Override
-//    public int getAdjacentMines() 
-//    {
-//        return adjacentMines;
-//    }
-//
-//    //this stores the count for this cell.
-//    @Override
-//    public void setAdjacentMines(int count) 
-//    {
-//        this.adjacentMines = count;
-//    }
+    //This overrides from the superclass to display the adjacent mine count in this empty cell.
+	@Override
+	public String getRevealText(int adjacentMineCount)
+	{	//this displays either nothing (if the count equals 0) or the string value of the count of adjacent mines.
+		return adjacentMineCount == 0 ? "" : String.valueOf(adjacentMineCount);
+	}
 
-    //This prints the count of adjacent mines and a space on to the debug view.
-    @Override
-    public String display() 
-    {
-        return adjacentMines + " ";
-    }
+	//this is a getter method to get the color of the empty cell.
+	@Override
+	public Color getRevealColor()
+	{
+		return Color.GRAY;
+	}
 }

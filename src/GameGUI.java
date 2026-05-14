@@ -5,15 +5,31 @@
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
  * References:
+ * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
+ * 
+ * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
+ * 
+ * 	File (java platform SE 8). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/File.html?utm_source 
+ * 
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
- *  
- * Version/date: 001 // 20 April 2026
+ * 	MouseEvent (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseEvent.html?utm_source
  * 
- * Responsibilities of class: to build and display the board, and interpret the cell information from the Cell classes,
- * 	also calls on Game class for rules and calculations.
+ * 	Nurkiewicz, T. (2016, August 5). Guide to time and date in Java. Around IT In 256 Seconds By Tomasz Nurkiewicz. https://nurkiewicz.com/2016/08/guide-to-time-and-date-in-java.html 
  * 
+ * 	PrintWriter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/PrintWriter.html?utm_source 
+ * 
+ * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
+ * 
+ * Version/date: 002 // 11 May 2026
+ * 
+ * Responsibilities of class: This class manages the visuals for the game, such as creating the window, placing the cells, connecting the user actions
+ * 	to the game class and click listener class, and creates a refresh condition for the board after each click.
+ * 
+ * GameGUI IS-A JFrame
  */
+
+//imports various java and javax classes for use by the GameGUI class
 import javax.swing.*;
 import java.awt.*;
 
@@ -27,8 +43,23 @@ public class GameGUI extends JFrame
 	//creates a label object for the title that will appear in the window.
 	private JLabel titleLabel;
 	
-	//this stores the buttons for each cell.
-	private JButton[][] buttons;
+	//GameGUI HAS-MANY CellButtons in a 2D grid.
+	private CellButton[][] buttons;
+	
+	//GameGUI HAS-A HighScoreManager.
+	private HighScoreManager highScoreManager;
+	
+	//GameGUI HAS-A top panel for menu buttons.
+	private JPanel topPanel;
+	
+	//GameGUI HAS-A  file button.
+	private JButton quitButton;
+	
+	//GameGUI HAS-A info button.
+	private JButton infoButton;
+	
+	//GameGUI HAS-A high score button.
+	private JButton highScoreButton;
 	
 	//GameGUI.java has-a serialVersionUID
 	private static final long serialVersionUID = 1L;
@@ -37,6 +68,9 @@ public class GameGUI extends JFrame
 	public GameGUI(Game game)
 	{	//this does something
 		this.game = game;
+		
+		//Creates the high score manager for this instance of the game.
+		highScoreManager = new HighScoreManager("highscores.txt");
 		
 		//sets the title of the window
 		setTitle("Minesweeper");
@@ -47,11 +81,40 @@ public class GameGUI extends JFrame
 		//puts the layout onto the frame.
 		setLayout(new BorderLayout());
 		
-		//creates the label for the top of the window
+		//creates the label for the top of the window.
 		titleLabel = new JLabel("Minesweeper View", SwingConstants.CENTER);
+
+		//creates the top panel that holds the title and menu buttons.
+		topPanel = new JPanel(new BorderLayout());
+
+		//creates a panel for the three buttons.
+		JPanel buttonPanel = new JPanel();
+
+		//creates the menu buttons.
+		quitButton = new JButton("Quit");
+		infoButton = new JButton("Info");
+		highScoreButton = new JButton("High Scores");
+
+		//adds the buttons to the button panel.
+		buttonPanel.add(quitButton);
+		buttonPanel.add(infoButton);
+		buttonPanel.add(highScoreButton);
+
+		//adds the title and button panel to the top panel.
+		topPanel.add(titleLabel, BorderLayout.NORTH);
+		topPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+		//closes the game when the File button is clicked.
+		quitButton.addActionListener(e -> System.exit(0));
+
+		//shows information about the game.
+		infoButton.addActionListener(e -> JOptionPane.showMessageDialog(this, "Created by: Christopher Swanson\nContact: christopherswanson92@gmail.com"));
+
+		//shows the high score list.
+		highScoreButton.addActionListener(e -> showHighScores());
 		
-		//adds the label to the top of the frame.
-		add(titleLabel, BorderLayout.NORTH);
+		//adds the full top panel above the board.
+		add(topPanel, BorderLayout.NORTH);
 		
 		//creates the panel for the board
 		boardPanel = new JPanel();
@@ -60,7 +123,7 @@ public class GameGUI extends JFrame
 		Board board = game.getBoard();
 		
 		//creates a 2D array of buttons with the board dimensions.
-		buttons = new JButton[board.getRows()][board.getCols()];
+		buttons = new CellButton[board.getRows()][board.getCols()];
 		
 		//sets the board panel to match the board dimensions.
         boardPanel.setLayout(new GridLayout(game.getBoard().getRows(), game.getBoard().getCols()));
@@ -91,7 +154,10 @@ public class GameGUI extends JFrame
 		{
 			for (int col = 0; col < board.getCols(); col++)
 			{	//labels a new JButton and calls it button.
-				JButton button = new JButton();
+				CellButton button = new CellButton(board.getCell(row, col),row,col);
+				
+				//Creates colors for the tiles, for the ability to differentiate between tiles.
+				button.setOpaque(true);
 				
 				//sets a border around each label for the grid effect.
 				button.setBorder(BorderFactory.createEtchedBorder());
@@ -109,51 +175,56 @@ public class GameGUI extends JFrame
 				boardPanel.add(button);
 			}
 		}
+		
 		//Calls on the method to refresh the board display on start.
 		refreshBoard();
 	}
 	
+	//Getter method to return the high score manager.
+	public HighScoreManager getHighScoreManager()
+	{
+		return highScoreManager;
+	}
+	
 	//this updates the button display based on current states of the cells.
 	public void refreshBoard()
-	{
-		Board board = game.getBoard();
-		
-		//creates a nested for loop to check each cell individually.
-		for(int row = 0; row < board.getRows(); row++)
-		{
-			for(int col = 0; col < board.getCols(); col++)
-			{	//gets the current cell from the board.
-				Cell cell = board.getCell(row, col);
-				
-				JButton button = buttons[row][col];
-				
-				//creates an if-else if- else loop to check if the current state of the cell.
-				if (cell.isFlagged())
-                {	//if flagged is true, places an F on the cell.
-                    button.setText("F");
-                }
-                //if not revealed leaves the cell blank.
-                else if (!cell.isRevealed())
-                {
-                    button.setText("");
-                    button.setEnabled(true);
-                }
-                //if the cell is revealed, then removes the ability to interact with the cell again.
-                else
-                {
-                	if (cell.isMine())
-                	{
-                	    button.setText("*");
-                	}
-                	else
-                	{
-                	    int count = board.getAdjacentMineCount(row, col);
-                	    
-                	    button.setText(count == 0 ? "" : String.valueOf(count));
-                	}
-                    button.setEnabled(false);
-                }
-			}
-		}
+	{	//creates a board object called board, and makes it equal to the game class method of getBoard.
+	    Board board = game.getBoard();
+
+	    //creates a nested for loop to go through all cell positions in the 2D grid.
+	    for (int row = 0; row < board.getRows(); row++)
+	    {
+	        for (int col = 0; col < board.getCols(); col++)
+	        {	//gets the button location, and calls it button for ease of use.
+	            CellButton button = buttons[row][col];
+
+	            //sets the count for adjacent mines to be stored in this cell.
+	            int adjacentMineCount = board.getAdjacentMineCount(row, col);
+	            
+	            //updates the appearance of this button.
+	            button.updateAppearance(adjacentMineCount);
+	        }
+	    }
+	}
+	
+	//Displays the high score list.
+	private void showHighScores()
+	{	//creates a message variable and has it empty to start.
+	    String message = "";
+	    
+	    //creates a for loop to show the saved scores on the screen.
+	    for (HighScore score : highScoreManager.getScores())
+	    {
+	        message += score.getName() + " - " + score.getTime() + " seconds\n";
+	    }
+
+	    //creates an if loop to display a message if the message is blank
+	    if (message.equals(""))
+	    {
+	        message = "No high scores yet.";
+	    }
+
+	    //displays the high scores.
+	    JOptionPane.showMessageDialog(this, message, "High Scores", JOptionPane.INFORMATION_MESSAGE);
 	}
 }
