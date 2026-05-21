@@ -4,7 +4,7 @@
  * Other contributors:
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
- * References:
+ * References: (Images were obtained from emoji list on iPhone)
  * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
  * 
  * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
@@ -21,7 +21,7 @@
  * 
  * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
  * 
- * Version/date: 002 // 11 May 2026
+ * Version/date: 003 // 14 May 2026
  * 
  * Responsibilities of class: This class allows for the game to be ran and creates a new instance of the board game to be played.
  * 
@@ -32,7 +32,7 @@ public class Main
 {	//creates a method to allow for a test of current function
     public static void main(String[] args) 
     {	//Creates a new game object  that is an 8x8 grid with 10 mines.
-        Game game = new Game(8 ,8 ,1);
+        Game game = new Game(8 ,8 ,10);
         
         //this creates the GUI to display the board visually.
         new GameGUI(game);

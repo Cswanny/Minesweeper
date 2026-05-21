@@ -4,7 +4,7 @@
  * Other contributors:
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
- * References:
+ * References: (Images were obtained from emoji list on iPhone)
  * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
  * 
  * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
@@ -21,7 +21,7 @@
  * 
  * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
  * 
- * Version/date: 002 // 11 May 2026
+ * Version/date: 003 // 14 May 2026
  * 
  * Responsibilities of class: This class represents a subclass of the cell that is safe, it inherits from the super class
  * 	and provides its own behavior for adjacent mines after it is revealed.

@@ -4,7 +4,7 @@
  * Other contributors:
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
- * References:
+ * References: (Images were obtained from emoji list on iPhone)
  * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
  * 
  * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
@@ -21,7 +21,7 @@
  * 
  * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
  * 
- * Version/date: 002 // 11 May 2026
+ * Version/date: 003 // 14 May 2026
  * 
  * Responsibilities of class: This class is responsible for maintaining the array list of the high score class, and creating exceptions
  *  for invalid information, and communicating with the GameGUI for the high score list.
@@ -79,33 +79,32 @@ public class HighScoreManager
 				file.createNewFile();
 			}
 			
-			//creates a scanner obkect to read the file.
-			Scanner input = new Scanner(file);
-			
-			//continues looping where there are lines still unread in the file.
-			while (input.hasNextLine())
-			{	//stores the current line from the file
-				String line = input.nextLine();
-				
-				//separates the parts of the line by the comma.
-				String[] parts = line.split(" ,");
-				
-				//creates an if loop to check the line contains two parts.
-				if (parts.length == 2)
-				{	//stores the first part as the name.
-					String name = parts[0];
+			//creates a scanner object to read the file.
+			try (Scanner input = new Scanner(file))
+			{
+				//continues looping where there are lines still unread in the file.
+				while (input.hasNextLine())
+				{	//stores the current line from the file
+					String line = input.nextLine();
 					
-					//converts the stored value from a string to a "long value".
-					long time = Long.parseLong(parts[1]);
+					//separates the parts of the line by the comma.
+					String[] parts = line.split(" ,");
 					
-					//creates a new HighScore object and adds it to the score list.
-					scores.add(new HighScore(name,time));
+					//creates an if loop to check the line contains two parts.
+					if (parts.length == 2)
+					{	//stores the first part as the name.
+						String name = parts[0];
+						
+						//converts the stored value from a string to a "long value".
+						long time = Long.parseLong(parts[1]);
+						
+						//creates a new HighScore object and adds it to the score list.
+						scores.add(new HighScore(name,time));
+					}
 				}
+		
 			}
 			
-			//closes the scanner when this completes.
-			input.close();
-		
 		//inputs a catch block for action if the try block fails.
 		} catch (IOException e)
 		{
@@ -115,19 +114,13 @@ public class HighScoreManager
 	
 	//writes all high scores to the text file
 	private void saveScores()
-	{
-		try
-		{	//creates a print writer object to write the file.
-			PrintWriter output = new PrintWriter(fileName);
-			
-			//loops through every high score object in the array list.
+	{	//this opens a try-catch block to create a print writer
+		try (PrintWriter output = new PrintWriter(fileName))
+		{	//loops through every high score object in the array list.
 			for (HighScore score : scores)
 			{
 				output.println(score.toString());
 			}
-			
-			//closes the print writer once the file is done.
-			output.close();
 			
 		//this catch displays the error message if the try block fails.
 		} catch (IOException e)
