@@ -4,43 +4,33 @@
  * Other contributors:
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
- * References: (Images were obtained from emoji list on iPhone)
- * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
- * 
+ * References:
+ *  
  * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
- * 
- * 	File (java platform SE 8). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/File.html?utm_source 
  * 
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
  * 
- * 	MouseEvent (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseEvent.html?utm_source
- * 
- * 	Nurkiewicz, T. (2016, August 5). Guide to time and date in Java. Around IT In 256 Seconds By Tomasz Nurkiewicz. https://nurkiewicz.com/2016/08/guide-to-time-and-date-in-java.html 
- * 
- * 	PrintWriter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/PrintWriter.html?utm_source 
- * 
- * 	Scanner (java platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/util/Scanner.html?utm_source 
  * 
  * Version/date: 003 // 14 May 2026
  * 
  * Responsibilities of class: This class manages the visuals for the game, such as creating the window, placing the cells, connecting the user actions
  * 	to the game class and click listener class, and creates a refresh condition for the board after each click.
  * 
- * GameGUI IS-A JFrame
  */
 
 //imports various java and javax classes for use by the GameGUI class
 import javax.swing.*;
 import java.awt.*;
 
+//GameGUI IS-A JFrame.
 public class GameGUI extends JFrame
 {	//This GUI HAS-A Game object.
 	private Game game;
 	
-	//this creates a panel that will hold the whole display.
+	//GameGUI HAS-A JPanel named boardPanel.
 	private JPanel boardPanel;
 	
-	//creates a label object for the title that will appear in the window.
+	//GameGUI HAS-A JLable named titleLabel.
 	private JLabel titleLabel;
 	
 	//GameGUI HAS-MANY CellButtons in a 2D grid.
@@ -61,24 +51,24 @@ public class GameGUI extends JFrame
 	//GameGUI HAS-A high score button.
 	private JButton highScoreButton;
 	
-	//GameGUI.java has-a serialVersionUID
+	//GameGUI.java HAS-A serialVersionUID
 	private static final long serialVersionUID = 1L;
 	
 	//this is a constructor method to create an instance of this game.
 	public GameGUI(Game game)
-	{	//this does something
+	{	//this creates an instance of the game to attach everything to.
 		this.game = game;
 		
-		//Creates the high score manager for this instance of the game.
+		//GameGUI HAS-A HighScoreManager.
 		highScoreManager = new HighScoreManager("highscores.txt");
 		
-		//sets the title of the window
+		//GameGUI HAS-A Title.
 		setTitle("Minesweeper");
 		
 		//sets the default action when the window is closed.
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
-		//puts the layout onto the frame.
+		//GameGUI HAS-A layout.
 		setLayout(new BorderLayout());
 		
 		//creates the label for the top of the window.
@@ -90,9 +80,13 @@ public class GameGUI extends JFrame
 		//creates a panel for the three buttons.
 		JPanel buttonPanel = new JPanel();
 
-		//creates the menu buttons.
+		//GameGUI HAS-A Quit Button.
 		quitButton = new JButton("Quit");
+		
+		//GameGUI HAS-AN Info Button.
 		infoButton = new JButton("Info");
+		
+		//GameGUI HAS-A High Score Button.
 		highScoreButton = new JButton("High Scores");
 
 		//adds the buttons to the button panel.
@@ -195,7 +189,7 @@ public class GameGUI extends JFrame
 	    for (int row = 0; row < board.getRows(); row++)
 	    {
 	        for (int col = 0; col < board.getCols(); col++)
-	        {	//gets the button location, and calls it button for ease of use.
+	        {	//CellButton HAS-MANY buttons in a 2D grid.
 	            CellButton button = buttons[row][col];
 
 	            //sets the count for adjacent mines to be stored in this cell.
@@ -226,5 +220,10 @@ public class GameGUI extends JFrame
 
 	    //displays the high scores.
 	    JOptionPane.showMessageDialog(this, message, "High Scores", JOptionPane.INFORMATION_MESSAGE);
+	}
+	
+	public void showErrorMessage(String message, Exception e)
+	{
+		JOptionPane.showMessageDialog(this, message + "\n\n Details: " + e.getMessage(), "Program Error", JOptionPane.ERROR_MESSAGE);
 	}
 }

@@ -4,16 +4,11 @@
  * Other contributors:
  * <<add additional contributors (mentors, tutors, friends) here, with contact information>>
  * 
- * References: (Images were obtained from emoji list on iPhone)
- * 	Class MouseAdapter. MouseAdapter (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseAdapter.html?utm_source 
- * 
- * 	Equality, relational, and conditional operators. Equality, Relational, and Conditional Operators (The JavaTM Tutorials > Learning the Java Language > Language Basics). (n.d.). https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html?utm_source 
+ * References:
  * 
  * 	File (java platform SE 8). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/io/File.html?utm_source 
  * 
  * 	Morelli, R., & Walde, R. (2016). Java, Java, Java: Object-Oriented Problem Solving. Retrieved from https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving
- * 
- * 	MouseEvent (Java Platform SE 8 ). (2026, April 21). https://docs.oracle.com/javase/8/docs/api/java/awt/event/MouseEvent.html?utm_source
  * 
  * 	Nurkiewicz, T. (2016, August 5). Guide to time and date in Java. Around IT In 256 Seconds By Tomasz Nurkiewicz. https://nurkiewicz.com/2016/08/guide-to-time-and-date-in-java.html 
  * 
@@ -108,11 +103,11 @@ public class HighScoreManager
 		//inputs a catch block for action if the try block fails.
 		} catch (IOException e)
 		{
-			System.out.println("Could not load High Scores.");
+			throw new RuntimeException("Could not load High Scores",e);
 		}
 	}
 	
-	//writes all high scores to the text file
+	//writes all high scores to the text file.
 	private void saveScores()
 	{	//this opens a try-catch block to create a print writer
 		try (PrintWriter output = new PrintWriter(fileName))
@@ -125,7 +120,7 @@ public class HighScoreManager
 		//this catch displays the error message if the try block fails.
 		} catch (IOException e)
 		{
-			System.out.println("Could not save High Scores");
+			throw new RuntimeException("Could not save High Scores",e);
 		}
 	}
 }
